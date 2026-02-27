@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOKUS RNI - Rehabilitasi Narkotika Indonesia</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== GLOBAL STYLE: PUTIH 60%, HITAM 20%, MERAH 20% ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+            color: #212121;
+            line-height: 1.6;
+        }
+
+        /* Panel upload */
+        .upload-panel {
+            background-color: #b31b1b;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: flex-start;
+            border-bottom: 2px solid #212121;
+        }
+
+        .upload-panel label {
+            background-color: #212121;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+            border: 1px solid #ffffff;
+            user-select: none;
+        }
+
+        .upload-panel label.uploaded {
+            background-color: #006400;
+            color: white;
+            border-color: #ffd700;
+            cursor: default;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .upload-panel label.locked {
+            background-color: #555555;
+            color: #cccccc;
+            border-color: #888888;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .upload-panel label:hover:not(.locked):not(.uploaded) {
+            background-color: #b31b1b;
+        }
+
+        .upload-panel input {
+            display: none;
+        }
+
+        .topbar {
+            background-color: #212121;
+            color: white;
+            padding: 8px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-bottom: 3px solid #b31b1b;
+        }
+
+        .topbar-left i, .topbar-right i {
+            margin-right: 6px;
+            color: #ffffff;
+        }
+
+        .topbar-right span {
+            margin-left: 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 10px 5%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #b31b1b;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #b31b1b;
+        }
+
+        .brand-text h2 {
+            color: #b31b1b;
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            color: #212121;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #212121;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 30px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #b31b1b;
+            color: white;
+        }
+
+        .download-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .btn-download {
+            background-color: #b31b1b;
+            color: white;
+            border: none;
+            padding: 14px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(179,27,27,0.3);
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid white;
+        }
+
+        .btn-download:hover {
+            background-color: white;
+            color: #b31b1b;
+            border-color: #b31b1b;
+        }
+
+        .btn-download i {
+            font-size: 1.2rem;
+        }
+
+        .hero-brand {
+            position: relative;
+            background: linear-gradient(135deg, #b31b1b 0%, #4a0000 100%);
+            color: white;
+            padding: 80px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-brand::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .hero-brand h1, .hero-brand .social-icons {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-brand h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-brand h1 span {
+            color: #ffffff;
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 2rem;
+        }
+
+        .social-icons a {
+            color: white;
+            transition: 0.2s;
+        }
+
+        .social-icons a:hover {
+            color: #212121;
+            transform: scale(1.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 20px 40px;
+        }
+
+        .section {
+            background-color: white;
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+            display: none;
+        }
+
+        .section.active-section {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #b31b1b;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #b31b1b;
+            display: inline-block;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            color: #b31b1b;
+        }
+
+        .identity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .identity-card {
+            background: #f9f9f9;
+            border-radius: 24px;
+            padding: 25px;
+            border-left: 8px solid #b31b1b;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .identity-card i {
+            font-size: 2.2rem;
+            color: #b31b1b;
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            border: 1px solid #b31b1b;
+        }
+
+        .identity-card .label {
+            font-weight: 700;
+            color: #b31b1b;
+            font-size: 1.2rem;
+        }
+
+        .identity-card .value {
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #212121;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            text-decoration: none;
+            color: #212121;
+            transition: 0.2s;
+            border: 1px solid #b31b1b;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+            color: #b31b1b;
+            background: none;
+            width: auto;
+            height: auto;
+        }
+
+        .contact-item:hover {
+            background: #b31b1b;
+            color: white;
+            border-color: #b31b1b;
+        }
+        .contact-item:hover i {
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: #f9f9f9;
+            border-radius: 24px;
+            padding: 25px 15px;
+            text-align: center;
+            border-left: 8px solid #b31b1b;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #b31b1b;
+            line-height: 1.2;
+        }
+
+        .stat-desc {
+            font-weight: 600;
+            color: #212121;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        .bg-text {
+            background: #f0f0f0;
+            padding: 25px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            border-left: 6px solid #b31b1b;
+        }
+
+        .visi-misi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid #ddd;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: #b31b1b;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #b31b1b;
+            padding-bottom: 10px;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card ul li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .card ul li i {
+            color: #b31b1b;
+            font-size: 1.3rem;
+            min-width: 25px;
+            margin-top: 3px;
+        }
+
+        .tujuan-card {
+            margin-top: 30px;
+            background: #b31b1b;
+            color: white;
+            padding: 30px;
+            border-radius: 24px;
+            text-align: center;
+        }
+
+        .tujuan-card p {
+            font-size: 1.4rem;
+            font-weight: 600;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tujuan-card i {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .pendiri-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .pendiri-item {
+            background: #f9f9f9;
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-left: 8px solid #b31b1b;
+        }
+
+        .pendiri-item i {
+            font-size: 2rem;
+            color: #b31b1b;
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #b31b1b;
+        }
+
+        .footer {
+            background-color: #212121;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-top: 5px solid #b31b1b;
+        }
+
+        .program-content {
+            margin-bottom: 40px;
+        }
+
+        .program-item {
+            margin-bottom: 25px;
+        }
+
+        .program-item h3 {
+            color: #b31b1b;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .program-item h3 i {
+            color: #b31b1b;
+        }
+
+        .program-item p {
+            margin-left: 35px;
+        }
+
+        .program-item ul {
+            margin-left: 55px;
+            list-style-type: disc;
+        }
+
+        .program-item li {
+            margin-bottom: 5px;
+        }
+
+        .lead {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .struktur-desc {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border-left: 4px solid #b31b1b;
+        }
+
+        .struktur-desc p {
+            margin-bottom: 10px;
+        }
+
+        .struktur-desc ul {
+            margin-left: 20px;
+            list-style-type: disc;
+        }
+
+        .sub-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #b31b1b;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 6px solid #b31b1b;
+        }
+
+        .sarana-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .sarana-card {
+            background: #f9f9f9;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid #ddd;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sarana-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .sarana-icon {
+            font-size: 2.5rem;
+            color: #b31b1b;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .sarana-card h3 {
+            color: #b31b1b;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .sarana-desc {
+            color: #212121;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .sarana-preview {
+            width: 100%;
+            height: 130px;
+            border-radius: 12px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px dashed #b31b1b;
+            position: relative;
+        }
+
+        .sarana-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #e0e0e0;
+        }
+
+        .sambutan-card {
+            background: #f9f9f9;
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-left: 8px solid #b31b1b;
+            font-style: italic;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .sambutan-card p {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .sambutan-card .nama {
+            font-weight: 700;
+            color: #b31b1b;
+            font-style: normal;
+        }
+
+        .profil-ketua {
+            background: #f9f9f9;
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 40px;
+            border: 1px solid #ddd;
+        }
+
+        .profil-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .profil-foto {
+            width: 100%;
+            height: 200px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid #b31b1b;
+        }
+
+        .profil-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profil-detail p {
+            margin-bottom: 8px;
+        }
+
+        .profil-detail strong {
+            color: #b31b1b;
+        }
+
+        /* Tabel Struktur Layanan dengan garis antar nama */
+        .layanan-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border: 1px solid #cccccc;
+            font-size: 0.9rem;
+        }
+        .layanan-table th {
+            background-color: #b31b1b;
+            color: white;
+            padding: 12px 5px;
+            text-align: center;
+            border: 1px solid #8a0000;
+        }
+        .layanan-table td {
+            border: 1px solid #dddddd;
+            padding: 0;
+            vertical-align: top;
+        }
+        .layanan-table ul {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+        }
+        .layanan-table li {
+            padding: 8px 10px;
+            border-bottom: 1px dashed #aaaaaa;
+        }
+        .layanan-table li:last-child {
+            border-bottom: none;
+        }
+
+        .tim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .tim-card {
+            background: #f9f9f9;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid #cccccc;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tim-foto {
+            width: 100%;
+            height: 150px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 2px solid #b31b1b;
+        }
+
+        .tim-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tim-info h4 {
+            color: #b31b1b;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .tim-info .jabatan {
+            font-weight: 600;
+            color: white;
+            background: #b31b1b;
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .tim-info p {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .visi-kepemimpinan {
+            background: #b31b1b;
+            color: white;
+            padding: 30px;
+            border-radius: 24px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .visi-kepemimpinan i {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .visi-kepemimpinan p {
+            font-size: 1.3rem;
+            font-weight: 600;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .mitra-kategori {
+            margin-bottom: 40px;
+        }
+
+        .mitra-kategori h3 {
+            color: #b31b1b;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #b31b1b;
+            padding-bottom: 10px;
+        }
+
+        .mitra-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .mitra-card {
+            background: #f9f9f9;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid #cccccc;
+            transition: 0.2s;
+        }
+
+        .mitra-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .mitra-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .mitra-header i {
+            font-size: 2rem;
+            color: #b31b1b;
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #b31b1b;
+        }
+
+        .mitra-header h4 {
+            color: #b31b1b;
+            font-size: 1.3rem;
+            font-weight: 700;
+            flex: 1;
+        }
+
+        .mitra-detail {
+            margin-left: 10px;
+        }
+
+        .mitra-detail p {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .mitra-detail i {
+            color: #b31b1b;
+            width: 20px;
+            margin-top: 3px;
+        }
+
+        .mitra-status {
+            display: inline-block;
+            background: #b31b1b;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .info-card {
+            background: #f9f9f9;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            border-left: 8px solid #b31b1b;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .info-card h3 {
+            color: #b31b1b;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .info-card i {
+            color: #b31b1b;
+            width: 30px;
+        }
+
+        .rencana-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .rencana-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .rencana-list i {
+            color: #b31b1b;
+            font-size: 1.5rem;
+            min-width: 30px;
+        }
+
+        .penutup-card {
+            background: #f9f9f9;
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            border-left: 8px solid #b31b1b;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .penutup-card p {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .visi-misi-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-brand {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .pendiri-grid {
+                grid-template-columns: 1fr;
+            }
+            .sarana-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .profil-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sarana-grid {
+                grid-template-columns: 1fr;
+            }
+            .layanan-table {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media print {
+            .download-buttons, nav, .topbar, .social-icons, .upload-panel {
+                display: none;
+            }
+            .section {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== PANEL UPLOAD (LENGKAP DENGAN LOGO DAN KUNCI) ===== -->
+<div class="upload-panel">
+    <label for="uploadLogo" id="label-uploadLogo"><i class="fas fa-circle"></i> Upload Logo</label>
+    <input type="file" id="uploadLogo" accept="image/*">
+
+    <label for="uploadCover" id="label-uploadCover"><i class="fas fa-image"></i> Upload Cover</label>
+    <input type="file" id="uploadCover" accept="image/*">
+
+    <label for="uploadKetua" id="label-uploadKetua"><i class="fas fa-user"></i> Upload Ketua</label>
+    <input type="file" id="uploadKetua" accept="image/*">
+
+    <label for="uploadAlur" id="label-uploadAlur"><i class="fas fa-flowchart"></i> Upload Alur</label>
+    <input type="file" id="uploadAlur" accept="image/*">
+
+    <label for="uploadStrukturOrg" id="label-uploadStrukturOrg"><i class="fas fa-sitemap"></i> Upload Struktur Org</label>
+    <input type="file" id="uploadStrukturOrg" accept="image/*">
+
+    <label for="uploadStrukturLayanan" id="label-uploadStrukturLayanan"><i class="fas fa-clinic-medical"></i> Upload Struktur Layanan</label>
+    <input type="file" id="uploadStrukturLayanan" accept="image/*">
+
+    <label for="uploadGedung" id="label-uploadGedung"><i class="fas fa-building"></i> Upload Gedung</label>
+    <input type="file" id="uploadGedung" accept="image/*">
+
+    <label for="uploadKonseling" id="label-uploadKonseling"><i class="fas fa-comments"></i> Upload Ruang Konseling</label>
+    <input type="file" id="uploadKonseling" accept="image/*">
+
+    <label for="uploadKamar" id="label-uploadKamar"><i class="fas fa-bed"></i> Upload Kamar</label>
+    <input type="file" id="uploadKamar" accept="image/*">
+
+    <label for="uploadPemeriksaan" id="label-uploadPemeriksaan"><i class="fas fa-stethoscope"></i> Upload Pemeriksaan</label>
+    <input type="file" id="uploadPemeriksaan" accept="image/*">
+
+    <label for="uploadDapur" id="label-uploadDapur"><i class="fas fa-utensils"></i> Upload Dapur</label>
+    <input type="file" id="uploadDapur" accept="image/*">
+
+    <label for="uploadOlahraga" id="label-uploadOlahraga"><i class="fas fa-futbol"></i> Upload Olahraga</label>
+    <input type="file" id="uploadOlahraga" accept="image/*">
+</div>
+
+<!-- ===== TOPBAR ===== -->
+<div class="topbar">
+    <div class="topbar-left">
+        <i class="fas fa-file-contract"></i> SK AHU-0001568.AH.01.07.2020
+    </div>
+    <div class="topbar-right">
+        <span><i class="fas fa-certificate"></i> SNI 8807:2022</span>
+        <span><i class="fas fa-shield-alt"></i> AKREDITASI KEMENSOS</span>
+        <span><i class="fas fa-calendar"></i> 2026</span>
+    </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+    <div class="logo-area">
+        <!-- Logo akan diganti via upload -->
+        <img src="images/logo.png" alt="Logo FOKUS RNI" id="logoImg">
+        <div class="brand-text">
+            <h2>FOKUS RNI</h2>
+            <p>Rehabilitasi Narkotika Indonesia</p>
+        </div>
+    </div>
+    <ul>
+        <li><a class="menu-link" data-target="beranda">Beranda</a></li>
+        <li><a class="menu-link" data-target="identitas">Identitas</a></li>
+        <li><a class="menu-link" data-target="latar-belakang">Latar Belakang</a></li>
+        <li><a class="menu-link" data-target="visi-misi">Visi & Misi</a></li>
+        <li><a class="menu-link" data-target="tujuan">Tujuan</a></li>
+        <li><a class="menu-link" data-target="program">Program & Layanan</a></li>
+        <li><a class="menu-link" data-target="struktur">Struktur</a></li>
+        <li><a class="menu-link" data-target="sdm">SDM</a></li>
+        <li><a class="menu-link" data-target="sarana">Sarana</a></li>
+        <li><a class="menu-link" data-target="mitra">Mitra</a></li>
+        <li><a class="menu-link" data-target="rencana">Rencana Pengembangan</a></li>
+        <li><a class="menu-link" data-target="penutup">Penutup</a></li>
+        <li><a class="menu-link" data-target="kontak">Kontak</a></li>
+    </ul>
+</nav>
+
+<!-- ===== TOMBOL DOWNLOAD PDF ===== -->
+<div class="download-buttons">
+    <button class="btn-download" id="downloadPDF"><i class="fas fa-file-pdf"></i> Cetak PDF</button>
+</div>
+
+<!-- ===== HERO SECTION ===== -->
+<div class="hero-brand" id="hero-beranda" style="background-image: linear-gradient(135deg, #b31b1b, #4a0000); background-size: cover; background-position: center;">
+    <h1>
+        <span>Bersama FOKUS Rehabilitasi Narkotika Indonesia, Kita Pulihkan Anak Bangsa</span>
+    </h1>
+    <div class="social-icons">
+        <a href="https://wa.me/6281901189111" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://instagram.com/fokusrehabilitasi" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://facebook.com/fokusrehabilitasi" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://twitter.com/fokusrehab" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="https://youtube.com/@fokusrehab" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+    </div>
+</div>
+
+<!-- ===== KONTEN UTAMA ===== -->
+<div class="container">
+    <!-- SECTION BERANDA -->
+    <section class="section" id="section-beranda">
+        <div class="section-title"><i class="fas fa-home"></i> Selamat Datang</div>
+        <p style="font-size: 1.2rem;">FOKUS Rehabilitasi Narkotika Indonesia adalah lembaga rehabilitasi sosial profesional yang siap membantu Anda atau kerabat yang membutuhkan pemulihan dari adiksi narkoba. Kami hadir dengan tenaga ahli dan program terpadu.</p>
+        <p style="margin-top: 20px;">Gunakan menu di atas untuk menjelajahi profil, identitas, visi misi, dan informasi lainnya.</p>
+    </section>
+
+    <!-- SECTION IDENTITAS LEMBAGA -->
+    <section class="section" id="section-identitas">
+        <div class="section-title"><i class="fas fa-address-card"></i> IDENTITAS LEMBAGA</div>
+        <div class="identity-grid">
+            <div class="identity-card">
+                <i class="fas fa-building"></i>
+                <div class="label">Nama Lembaga</div>
+                <div class="value">FOKUS REHABILITASI NARKOTIKA INDONESIA</div>
+            </div>
+            <div class="identity-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="label">Alamat</div>
+                <div class="value">
+                    <a href="https://maps.google.com/?q=Jl.+Riwayat+1,+Marindal+1,+Patumbak,+Deli+Serdang+20361" target="_blank" style="text-decoration:none; color:inherit;">
+                        Jl. Riwayat 1, Marindal 1, Kec. Patumbak, Kab. Deli Serdang, Sumatera Utara 20361
+                    </a>
+                </div>
+            </div>
+            <div class="identity-card">
+                <i class="fas fa-phone-alt"></i>
+                <div class="label">Kontak</div>
+                <div class="contact-row">
+                    <a href="https://wa.me/6281901189111" target="_blank" class="contact-item"><i class="fab fa-whatsapp"></i> 0819-0118-9111</a>
+                    <a href="https://instagram.com/fokusrehabilitasi" target="_blank" class="contact-item"><i class="fab fa-instagram"></i> @fokusrehabilitasi</a>
+                    <a href="https://facebook.com/fokusrehabilitasi" target="_blank" class="contact-item"><i class="fab fa-facebook"></i> Fokus Rehabilitasi</a>
+                    <a href="mailto:info@fokusrehabilitasi.id" class="contact-item"><i class="fas fa-envelope"></i> info@fokusrehabilitasi.id</a>
+                </div>
+            </div>
+            <div class="identity-card">
+                <i class="fas fa-calendar-alt"></i>
+                <div class="label">Tahun Berdiri</div>
+                <div class="value">2020</div>
+            </div>
+        </div>
+        <div style="margin-top: 40px;">
+            <div class="section-title" style="font-size: 1.8rem;"><i class="fas fa-users"></i> DATA PENDIRI</div>
+            <div class="pendiri-grid">
+                <div class="pendiri-item">
+                    <i class="fas fa-clock"></i>
+                    <div class="label">Tahun Berdiri</div>
+                    <div class="value" style="font-size: 2rem; font-weight:800;">2020</div>
+                </div>
+                <div class="pendiri-item">
+                    <i class="fas fa-heart"></i>
+                    <div class="label">Motivasi Pendirian</div>
+                    <div class="value" style="font-size: 1.2rem; font-style:italic;">“Menyelamatkan generasi bangsa dari bahaya narkoba melalui rehabilitasi profesional.”</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION LATAR BELAKANG -->
+    <section class="section" id="section-latar-belakang">
+        <div class="section-title"><i class="fas fa-exclamation-triangle"></i> LATAR BELAKANG: DARURAT NARKOBA</div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">3,33 Juta</div>
+                <div class="stat-desc">Penyalahguna narkoba di Indonesia (BNN 2024)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15-24 thn</div>
+                <div class="stat-desc">Usia produktif yang paling terdampak</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">296 Juta</div>
+                <div class="stat-desc">Pengguna narkoba di dunia (UNODC)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">+20%</div>
+                <div class="stat-desc">Peningkatan global dalam satu dekade</div>
+            </div>
+        </div>
+        <div class="bg-text">
+            <p><strong>Indonesia darurat narkoba.</strong> Berdasarkan data BNN (2024), terdapat 3,33 juta jiwa penyalahguna narkoba di Indonesia, didominasi usia produktif 15–24 tahun. Sementara secara global, UNODC mencatat 296 juta orang di dunia menggunakan narkoba dengan peningkatan 20% dalam dekade terakhir. Kondisi ini mengancam masa depan generasi bangsa dan ketahanan nasional.</p>
+            <p style="margin-top: 15px;">FOKUS Rehabilitasi Narkotika Indonesia hadir sebagai solusi. Berlandaskan UU No. 35/2009 tentang Narkotika, program P4GN BNN, dan standar rehabilitasi UNODC, kami berkomitmen memberikan pelayanan rehabilitasi profesional, humanis, dan terintegrasi – dari stabilisasi hingga reintegrasi sosial – untuk mengembalikan mereka yang terjerumus narkoba menjadi pribadi sehat, produktif, dan bermartabat.</p>
+        </div>
+    </section>
+
+    <!-- SECTION VISI & MISI -->
+    <section class="section" id="section-visi-misi">
+        <div class="section-title"><i class="fas fa-bullseye"></i> VISI & MISI FOKUS RNI</div>
+        <div class="visi-misi-grid">
+            <div class="card">
+                <h3><i class="fas fa-eye"></i> VISI</h3>
+                <p style="font-size: 1.2rem; font-weight: 600;">Menjadikan perawatan dan pemulihan adiksi dengan profesional menuju Indonesia emas 2024.</p>
+                <p style="margin-top: 20px; font-style: italic;">(Catatan: visi mengacu pada target Indonesia Emas 2024, selaras dengan program nasional)</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-rocket"></i> MISI</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Melaksanakan kegiatan rehabilitasi sosial yang berkualitas</li>
+                    <li><i class="fas fa-check-circle"></i> Meningkatkan MUTU kualitas SDM melalui sertifikasi nasional dan internasional</li>
+                    <li><i class="fas fa-check-circle"></i> Menjangkau korban penyalahgunaan napza di lingkungan masyarakat</li>
+                    <li><i class="fas fa-check-circle"></i> Memberikan keterampilan kepada keluarga korban penyalahgunaan napza</li>
+                    <li><i class="fas fa-check-circle"></i> Melakukan advokasi kebijakan untuk mendukung hak pengguna napza mendapatkan rehabilitasi</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION TUJUAN -->
+    <section class="section" id="section-tujuan">
+        <div class="section-title"><i class="fas fa-flag-checkered"></i> TUJUAN</div>
+        <div class="tujuan-card">
+            <i class="fas fa-hand-holding-heart"></i>
+            <p>Mewujudkan lembaga rehabilitasi yang profesional, humanis, dan berintegritas dalam mendukung upaya P4GN serta membangun masyarakat yang sadar, sehat, produktif, dan bebas dari narkoba.</p>
+        </div>
+    </section>
+
+    <!-- SECTION PROGRAM & LAYANAN -->
+    <section class="section" id="section-program">
+        <div class="section-title"><i class="fas fa-calendar-alt"></i> PROGRAM REHABILITASI NARKOBA SOSIAL</div>
+        <div class="program-content">
+            <p class="lead"><strong>Fokus Rehabilitasi Narkotika Indonesia</strong> menyelenggarakan program rehabilitasi secara bertahap dan terstruktur, dimulai dari proses penerimaan klien, asesmen menyeluruh (bio-psiko-sosial-spiritual), hingga pemulihan dan reintegrasi ke masyarakat.</p>
+            <div class="program-item">
+                <h3><i class="fas fa-bed"></i> 1. Program Rawat Inap (±6 Bulan)</h3>
+                <p>Diperuntukkan bagi klien yang membutuhkan pendampingan intensif dalam lingkungan terkontrol.</p>
+                <ul>
+                    <li><strong>Fase Stabilisasi (1–2 bulan):</strong> Pemutusan zat, pemulihan fisik dan mental awal, konseling individu, serta pembinaan disiplin dan spiritual.</li>
+                    <li><strong>Fase Primary (3–4 bulan):</strong> Konseling kelompok, pendidikan adiksi, terapi keluarga, serta pelatihan keterampilan hidup.</li>
+                    <li><strong>Fase Re-Entry (1–2 bulan):</strong> Persiapan kembali ke keluarga dan masyarakat, pencegahan relapse, dan evaluasi akhir.</li>
+                </ul>
+            </div>
+            <div class="program-item">
+                <h3><i class="fas fa-clock"></i> 2. Program Rawat Jalan</h3>
+                <p>Diperuntukkan bagi klien dengan tingkat ketergantungan ringan–sedang atau sebagai lanjutan rawat inap. Layanan meliputi konseling individu dan kelompok, edukasi adiksi, konseling keluarga, monitoring berkala. Klien tetap dapat bekerja atau sekolah dengan jadwal terapi teratur.</p>
+            </div>
+            <div class="program-item">
+                <h3><i class="fas fa-users"></i> 3. Program Lanjutan (Aftercare) 3–6 Bulan</h3>
+                <p>Pendampingan setelah program utama untuk menjaga stabilitas pemulihan, melalui follow up berkala, support group, program alumni.</p>
+            </div>
+            <div class="program-item">
+                <h3><i class="fas fa-flag-checkered"></i> Tujuan Program</h3>
+                <p>Mewujudkan pemulihan menyeluruh dan membantu klien kembali menjadi pribadi yang sehat, mandiri, dan produktif di tengah keluarga serta masyarakat.</p>
+            </div>
+        </div>
+        <div style="margin-top: 40px;">
+            <div class="sub-title"><i class="fas fa-flowchart"></i> Alur Layanan Rehabilitasi</div>
+            <div class="preview-area">
+                <img src="images/alur.jpg" alt="Alur Layanan" style="max-width:100%; border-radius:16px; border:2px solid #b31b1b;" id="alurImg">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION STRUKTUR ORGANISASI & LAYANAN -->
+    <section class="section" id="section-struktur">
+        <div class="section-title"><i class="fas fa-sitemap"></i> STRUKTUR ORGANISASI & LAYANAN</div>
+        <!-- Struktur Organisasi -->
+        <div class="struktur-sub">
+            <div class="sub-title"><i class="fas fa-org"></i> Struktur Organisasi</div>
+            <div class="struktur-desc">
+                <p>Struktur organisasi terdiri dari <strong>Pembina dan Pengawas</strong> sebagai pengarah dan pengawas lembaga.</p>
+                <p><strong>Ketua</strong> memimpin seluruh kegiatan organisasi dan dibantu oleh <strong>Sekretaris</strong> serta <strong>Bendahara</strong>.</p>
+                <p>Dalam pelaksanaan program terdapat <strong>Supervisi Klinis, Konselor, dan Tenaga Profesional</strong> yang menjalankan layanan rehabilitasi.</p>
+            </div>
+            <div class="preview-area">
+                <img src="images/struktur-org.jpg" alt="Struktur Organisasi" style="max-width:100%; border-radius:16px; border:2px solid #b31b1b;" id="strukturOrgImg">
+            </div>
+        </div>
+        <!-- Struktur Layanan -->
+        <div class="struktur-sub">
+            <div class="sub-title"><i class="fas fa-clinic-medical"></i> Struktur Layanan</div>
+            <div class="struktur-desc">
+                <p>Struktur layanan dipimpin oleh <strong>Program Manager</strong>.</p>
+                <p>Di bawahnya terdapat tim <strong>Konselor Adiksi, Asisten Konselor, Administrasi, Penjangkauan, Keamanan, dan Pekerja Sosial</strong>.</p>
+                <p>Seluruh tim bekerja bersama dalam memberikan layanan rehabilitasi secara terkoordinasi dan berkelanjutan.</p>
+            </div>
+            <div class="preview-area">
+                <img src="images/struktur-layanan.jpg" alt="Struktur Layanan" style="max-width:100%; border-radius:16px; border:2px solid #b31b1b;" id="strukturLayananImg">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION SDM -->
+    <section class="section" id="section-sdm">
+        <div class="section-title"><i class="fas fa-user-tie"></i> SUMBER DAYA MANUSIA (SDM)</div>
+        <!-- Sambutan Ketua -->
+        <div class="sambutan-card">
+            <p><i class="fas fa-quote-left" style="color:#b31b1b; margin-right: 5px;"></i> Kami percaya bahwa setiap individu berhak mendapatkan kesempatan kedua. Dengan SDM profesional dan sarana yang memadai, kami berkomitmen mendampingi klien menuju pemulihan total.</p>
+            <div class="nama">— Mifta Fariz Boli Malakalu, SH</div>
+            <div style="margin-top: 15px; font-style: normal;">
+                <span style="background: #b31b1b; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;"><i class="fas fa-globe"></i> Jejaring Profesional: Nasional: BNN, Kementerian Sosial (Kemensos) | Internasional: ICAP, UNODC</span>
+            </div>
+        </div>
+        <!-- Profil Ketua -->
+        <div class="profil-ketua">
+            <h3 style="color: #b31b1b; margin-bottom: 20px;"><i class="fas fa-user"></i> Profil Ketua</h3>
+            <div class="profil-grid">
+                <div class="profil-foto">
+                    <img src="images/ketua.jpg" alt="Ketua" id="ketuaImg">
+                </div>
+                <div class="profil-detail">
+                    <p><strong>Nama Lengkap:</strong> Mifta Fariz Boli Malakalu, SH</p>
+                    <p><strong>Jabatan:</strong> Ketua</p>
+                    <p><strong>Latar Belakang Pendidikan:</strong> Sarjana Hukum (SH) dengan spesialisasi hukum pidana dan kebijakan narkotika. Aktif dalam advokasi rehabilitasi berbasis hak asasi manusia.</p>
+                    <p><strong>Sertifikasi:</strong> Sertifikasi Kompetensi dari LSP BNSP, Sertifikasi Konselor Adiksi (BNN), Pelatihan Manajemen Lembaga Rehabilitasi (UNODC)</p>
+                    <p><strong>Penghargaan:</strong> Piagam Penghargaan BNN Tahun 2023 atas kontribusi P4GN, Nominasi Tokoh Peduli Rehabilitasi Tahun 2024</p>
+                    <p><strong>Pengalaman:</strong> 10 tahun pengalaman di bidang sosial dan hukum, Konsultan hukum untuk beberapa lembaga rehabilitasi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STRUKTUR LAYANAN (TABEL) dengan nama tanpa gelar & tanpa badge, serta garis pembatas -->
+        <div style="margin-top: 50px;">
+            <h3 class="sub-title"><i class="fas fa-clinic-medical"></i> Struktur Layanan Rehabilitasi</h3>
+            <table class="layanan-table">
+                <tr><th colspan="6" style="background-color: #8a0000;">PROGRAM MANAGER: WHISNU ERDIANTO</th></tr>
+                <tr>
+                    <th>KONSELOR ADIKSI</th>
+                    <th>ASSIST KONSELOR</th>
+                    <th>ADMINISTRASI</th>
+                    <th>PENJANGKAUAN</th>
+                    <th>KEAMANAN</th>
+                    <th>PEKSOS</th>
+                </tr>
+                <tr>
+                    <td>
+                        <ul>
+                            <li>AZRONI SIDDIK</li>
+                            <li>ZAINI ELHUDAYA</li>
+                            <li>WHISNU EROIANTO</li>
+                            <li>ADLIN ADAIR</li>
+                            <li>MF PERDIAN ZUFRI NST</li>
+                            <li>FERY SITUMENKG</li>
+                            <li>KHAIRUL HAFIZIN</li>
+                        </ul>
+                    </td>
+                    <td>
+                        <ul>
+                            <li>AKBAR ARIANDA</li>
+                            <li>ABOUL ROZAQ</li>
+                            <li>ISMAIL</li>
+                            <li>ALOI RANGKUTI</li>
+                            <li>RIPAL RANCKUTI</li>
+                            <li>YOGA RUANDA</li>
+                            <li>WIDIA NINGSIH</li>
+                            <li>FIKA INDRALOKA</li>
+                        </ul>
+                    </td>
+                    <td>
+                        <ul>
+                            <li>GINOLA TARIGAN</li>
+                            <li>RIANA SARI NINGSIH</li>
+                            <li>RINDI ANTIKA</li>
+                        </ul>
+                    </td>
+                    <td>
+                        <ul>
+                            <li>RIZKY RAHMADANI</li>
+                            <li>KIKI PERNANDO</li>
+                            <li>SENDI KURNIAWAN</li>
+                        </ul>
+                    </td>
+                    <td>
+                        <ul>
+                            <li>RIZKI WIJAYA</li>
+                            <li>INDRA KISWOYO</li>
+                            <li>BACUS WHISNU</li>
+                        </ul>
+                    </td>
+                    <td>
+                        <ul>
+                            <li>DAMITA RIZKI A</li>
+                            <li>MHD SUIB</li>
+                            <li>M. KIZKI FADHIL</li>
+                            <li>MOUZHAVI MUHAMMAD</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <p style="margin-top: 10px; font-size:0.9rem; background: #f0f0f0; padding: 10px; border-radius: 8px;">
+                <i class="fas fa-info-circle" style="color:#b31b1b;"></i> 
+                Keterangan sertifikasi: Sebagian besar konselor telah memiliki sertifikasi dari LSP BNSP, dan Khairul Hafizin juga telah tersertifikasi GCCC (Global Centre for Credentialing and Certification) di bawah Colombo Plan. Untuk pekerja sosial, beberapa telah berpendidikan S.Sos.
+            </p>
+        </div>
+
+        <!-- Visi Kepemimpinan -->
+        <div class="visi-kepemimpinan">
+            <i class="fas fa-quote-right"></i>
+            <p>“Mewujudkan lembaga rehabilitasi yang profesional, humanis, dan berintegritas dalam mendukung upaya P4GN, serta membangun masyarakat yang sadar, sehat, produktif, dan bebas dari narkoba.”</p>
+        </div>
+    </section>
+
+    <!-- SECTION SARANA & PRASARANA -->
+    <section class="section" id="section-sarana">
+        <div class="section-title"><i class="fas fa-building"></i> SARANA & PRASARANA</div>
+        <p style="margin-bottom: 20px;">Fasilitas yang tersedia di FOKUS Rehabilitasi Narkotika Indonesia untuk mendukung kenyamanan dan kesembuhan klien.</p>
+        <div class="sarana-grid">
+            <!-- Tampak Gedung -->
+            <div class="sarana-card">
+                <div class="sarana-icon"><i class="fas fa-building"></i></div>
+                <h3>Tampak Gedung</h3>
+                <div class="sarana-desc">Bangunan utama representatif dan nyaman.</div>
+                <div class="sarana-preview">
+                    <img src="images/gedung.jpg" alt="Gedung" id="gedungImg">
+                </div>
+            </div>
+            <!-- Ruang Konseling -->
+            <div class="sarana-card">
+                <div class="sarana-icon"><i class="fas fa-comments"></i></div>
+                <h3>Ruang Konseling</h3>
+                <div class="sarana-desc">Terapi individu & kelompok, ruang psikolog.</div>
+                <div class="sarana-preview">
+                    <img src="images/konseling.jpg" alt="Ruang Konseling" id="konselingImg">
+                </div>
+            </div>
+            <!-- Kamar Tidur Klien -->
+            <div class="sarana-card">
+                <div class="sarana-icon"><i class="fas fa-bed"></i></div>
+                <h3>Kamar Tidur Klien</h3>
+                <div class="sarana-desc">Kamar nyaman kapasitas 2-4 orang, ventilasi baik.</div>
+                <div class="sarana-preview">
+                    <img src="images/kamar.jpg" alt="Kamar Tidur" id="kamarImg">
+                </div>
+            </div>
+            <!-- Ruang Pemeriksaan Kesehatan -->
+            <div class="sarana-card">
+                <div class="sarana-icon"><i class="fas fa-stethoscope"></i></div>
+                <h3>Ruang Pemeriksaan Kesehatan</h3>
+                <div class="sarana-desc">Pemeriksaan fisik dan layanan kesehatan.</div>
+                <div class="sarana-preview">
+                    <img src="images/pemeriksaan.jpg" alt="Ruang Pemeriksaan" id="pemeriksaanImg">
+                </div>
+            </div>
+            <!-- Dapur & Ruang Makan -->
+            <div class="sarana-card">
+                <div class="sarana-icon"><i class="fas fa-utensils"></i></div>
+                <h3>Dapur & Ruang Makan</h3>
+                <div class="sarana-desc">Hygienis, gizi seimbang untuk pemulihan.</div>
+                <div class="sarana-preview">
+                    <img src="images/dapur.jpg" alt="Dapur" id="dapurImg">
+                </div>
+            </div>
+            <!-- Fasilitas Olahraga -->
+            <div class="sarana-card">
+                <div class="sarana-icon"><i class="fas fa-futbol"></i></div>
+                <h3>Fasilitas Olahraga</h3>
+                <div class="sarana-desc">Lapangan serbaguna untuk aktivitas fisik residen.</div>
+                <div class="sarana-preview">
+                    <img src="images/olahraga.jpg" alt="Olahraga" id="olahragaImg">
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Kapasitas -->
+        <div class="info-card">
+            <h3><i class="fas fa-users"></i> Kapasitas & Layanan Khusus</h3>
+            <p><i class="fas fa-check-circle"></i> Daya tampung: <strong>98 orang</strong></p>
+            <p><i class="fas fa-venus-mars"></i> Menerima klien laki-laki dan perempuan, usia <strong>17 s/d 55 tahun</strong></p>
+            <p><i class="fas fa-crown"></i> Fasilitas reguler dan VIP</p>
+            <p><i class="fas fa-graduation-cap"></i> Menjadi pusat pendidikan konselor dasar selama 6 bulan</p>
+        </div>
+    </section>
+
+    <!-- SECTION MITRA KERJA (DIPERBAIKI DENGAN DETAIL) -->
+    <section class="section" id="section-mitra">
+        <div class="section-title"><i class="fas fa-handshake"></i> MITRA KERJA</div>
+
+        <!-- A. MITRA PEMERINTAH -->
+        <div class="mitra-kategori">
+            <h3><i class="fas fa-landmark"></i> A. MITRA PEMERINTAH</h3>
+            <div class="mitra-grid">
+                <div class="mitra-card">
+                    <div class="mitra-header">
+                        <i class="fas fa-building"></i>
+                        <h4>BNNP Provinsi Sumatera Utara</h4>
+                    </div>
+                    <div class="mitra-detail">
+                        <p><i class="fas fa-tag"></i> <strong>Jenis Kerjasama:</strong> Rehabilitasi & P4GN</p>
+                        <p><i class="fas fa-globe"></i> <strong>Ruang Lingkup:</strong> Rujukan klien, pelatihan konselor, program P4GN</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Alamat:</strong> Jl. Williem Iskandar, Medan</p>
+                        <p><i class="fas fa-phone-alt"></i> <strong>Kontak:</strong> (061) 1234567</p>
+                        <p><i class="fas fa-check-circle"></i> <span class="mitra-status">Aktif</span></p>
+                    </div>
+                </div>
+                <div class="mitra-card">
+                    <div class="mitra-header">
+                        <i class="fas fa-building"></i>
+                        <h4>Dinas Sosial Provinsi Sumatera Utara</h4>
+                    </div>
+                    <div class="mitra-detail">
+                        <p><i class="fas fa-tag"></i> <strong>Jenis Kerjasama:</strong> Rehabilitasi Sosial</p>
+                        <p><i class="fas fa-globe"></i> <strong>Ruang Lingkup:</strong> Rujukan PMKS, pendampingan sosial, reintegrasi</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Alamat:</strong> Jl. Pancing, Medan</p>
+                        <p><i class="fas fa-phone-alt"></i> <strong>Kontak:</strong> (061) 7654321</p>
+                        <p><i class="fas fa-check-circle"></i> <span class="mitra-status">Aktif</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- B. MITRA APARAT PENEGAK HUKUM -->
+        <div class="mitra-kategori">
+            <h3><i class="fas fa-gavel"></i> B. MITRA APARAT PENEGAK HUKUM</h3>
+            <div class="mitra-grid">
+                <div class="mitra-card">
+                    <div class="mitra-header">
+                        <i class="fas fa-gavel"></i>
+                        <h4>Lapas Kelas I Medan</h4>
+                    </div>
+                    <div class="mitra-detail">
+                        <p><i class="fas fa-tag"></i> <strong>Jenis Kerjasama:</strong> Rehabilitasi WBP</p>
+                        <p><i class="fas fa-globe"></i> <strong>Ruang Lingkup:</strong> Screening adiksi, konseling, program rehabilitasi dalam lapas, aftercare</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Alamat:</strong> Jl. Pemasyarakatan, Medan</p>
+                        <p><i class="fas fa-phone-alt"></i> <strong>Kontak:</strong> (061) 5551234</p>
+                        <p><i class="fas fa-check-circle"></i> <span class="mitra-status">Aktif</span></p>
+                    </div>
+                </div>
+                <div class="mitra-card">
+                    <div class="mitra-header">
+                        <i class="fas fa-gavel"></i>
+                        <h4>Lapas Narkotika Kelas II A Langkat</h4>
+                    </div>
+                    <div class="mitra-detail">
+                        <p><i class="fas fa-tag"></i> <strong>Jenis Kerjasama:</strong> Rehabilitasi Terpadu</p>
+                        <p><i class="fas fa-globe"></i> <strong>Ruang Lingkup:</strong> Assessment, intervensi konseling, program lanjutan pasca bebas</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Alamat:</strong> Jl. Stabat, Langkat</p>
+                        <p><i class="fas fa-phone-alt"></i> <strong>Kontak:</strong> (061) 7890123</p>
+                        <p><i class="fas fa-check-circle"></i> <span class="mitra-status">Aktif</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- C. MITRA MEDIS -->
+        <div class="mitra-kategori">
+            <h3><i class="fas fa-hospital"></i> C. MITRA MEDIS</h3>
+            <div class="mitra-grid">
+                <div class="mitra-card">
+                    <div class="mitra-header">
+                        <i class="fas fa-hospital"></i>
+                        <h4>Rumah Sakit Bhayangkara TK II Medan</h4>
+                    </div>
+                    <div class="mitra-detail">
+                        <p><i class="fas fa-tag"></i> <strong>Jenis Kerjasama:</strong> Layanan Medis & Rujukan</p>
+                        <p><i class="fas fa-globe"></i> <strong>Ruang Lingkup:</strong> Pemeriksaan kesehatan, layanan psikiatri, detoksifikasi, rujukan lanjutan</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Alamat:</strong> Jl. KH. Wahid Hasyim, Medan</p>
+                        <p><i class="fas fa-phone-alt"></i> <strong>Kontak:</strong> (061) 4567890</p>
+                        <p><i class="fas fa-check-circle"></i> <span class="mitra-status">Aktif</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- D. MITRA PROFESIONAL -->
+        <div class="mitra-kategori">
+            <h3><i class="fas fa-brain"></i> D. MITRA PROFESIONAL</h3>
+            <div class="mitra-grid">
+                <div class="mitra-card">
+                    <div class="mitra-header">
+                        <i class="fas fa-brain"></i>
+                        <h4>Biro Psikologi Rizki Ananda</h4>
+                    </div>
+                    <div class="mitra-detail">
+                        <p><i class="fas fa-tag"></i> <strong>Jenis Kerjasama:</strong> Layanan Psikologis</p>
+                        <p><i class="fas fa-globe"></i> <strong>Ruang Lingkup:</strong> Tes psikologi, assessment klinis, konseling individu</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Alamat:</strong> Jl. Setia Budi, Medan</p>
+                        <p><i class="fas fa-phone-alt"></i> <strong>Kontak:</strong> (061) 3456789</p>
+                        <p><i class="fas fa-check-circle"></i> <span class="mitra-status">Aktif</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION RENCANA PENGEMBANGAN -->
+    <section class="section" id="section-rencana">
+        <div class="section-title"><i class="fas fa-chart-line"></i> RENCANA PENGEMBANGAN</div>
+        <div class="card">
+            <h3><i class="fas fa-bullseye"></i> Jangka Pendek (1-2 Tahun)</h3>
+            <ul class="rencana-list">
+                <li><i class="fas fa-check-circle"></i> Peningkatan kapasitas SDM melalui pelatihan lanjutan dan sertifikasi internasional.</li>
+                <li><i class="fas fa-check-circle"></i> Pengembangan program rawat jalan dengan metode e-konseling.</li>
+                <li><i class="fas fa-check-circle"></i> Kerjasama dengan lebih banyak institusi pendidikan untuk pusat pendidikan konselor.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SECTION PENUTUP -->
+    <section class="section" id="section-penutup">
+        <div class="section-title"><i class="fas fa-flag-checkered"></i> PENUTUP</div>
+        <div class="penutup-card">
+            <i class="fas fa-quote-left" style="font-size: 3rem; color: #b31b1b; margin-bottom: 20px;"></i>
+            <p>Demikian profil FOKUS Rehabilitasi Narkotika Indonesia ini kami sajikan. Kami berkomitmen untuk terus memberikan pelayanan terbaik dalam mendukung pemulihan generasi bangsa dari bahaya narkoba.</p>
+            <p style="font-weight: 700; margin-top: 30px;">“Bersama FOKUS, Kita Pulihkan Anak Bangsa”</p>
+        </div>
+    </section>
+
+    <!-- SECTION KONTAK -->
+    <section class="section" id="section-kontak">
+        <div class="section-title"><i class="fas fa-address-card"></i> Hubungi Kami</div>
+        <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+            <div style="flex:1; min-width: 250px;">
+                <p><i class="fas fa-map-marker-alt" style="color:#b31b1b;"></i> <a href="https://maps.google.com/?q=Jl.+Riwayat+1,+Marindal+1,+Patumbak,+Deli+Serdang+20361" target="_blank" style="color:#212121;">Jl. Riwayat 1, Marindal 1, Patumbak, Deli Serdang, Sumut 20361</a></p>
+                <p><i class="fab fa-whatsapp" style="color:#b31b1b;"></i> <a href="https://wa.me/6281901189111" target="_blank" style="color:#212121;">0819-0118-9111</a></p>
+                <p><i class="fab fa-instagram" style="color:#b31b1b;"></i> <a href="https://instagram.com/fokusrehabilitasi" target="_blank" style="color:#212121;">@fokusrehabilitasi</a></p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+    © 2026 FOKUS Rehabilitasi Narkotika Indonesia | All rights reserved.
+</div>
+
+<!-- ===== SCRIPT NAVIGASI DAN UPLOAD (DENGAN KUNCI) ===== -->
+<script>
+    // Navigasi menu
+    const menuLinks = document.querySelectorAll('.menu-link');
+    const sections = document.querySelectorAll('.section');
+    const heroSection = document.getElementById('hero-beranda');
+
+    function showSection(targetId) {
+        sections.forEach(s => s.classList.remove('active-section'));
+        const active = document.getElementById('section-' + targetId);
+        if (active) active.classList.add('active-section');
+        heroSection.style.display = (targetId === 'beranda') ? 'flex' : 'none';
+        menuLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.dataset.target === targetId) link.classList.add('active');
+        });
+    }
+
+    menuLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = link.dataset.target;
+            showSection(target);
+            window.location.hash = target;
+        });
+    });
+
+    window.addEventListener('load', () => {
+        const hash = window.location.hash.substring(1);
+        const valid = ['beranda','identitas','latar-belakang','visi-misi','tujuan','program','struktur','sdm','sarana','mitra','rencana','penutup','kontak'];
+        if (hash && valid.includes(hash)) showSection(hash);
+        else showSection('beranda');
+    });
+
+    window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.substring(1);
+        const valid = ['beranda','identitas','latar-belakang','visi-misi','tujuan','program','struktur','sdm','sarana','mitra','rencana','penutup','kontak'];
+        if (hash && valid.includes(hash)) showSection(hash);
+        else showSection('beranda');
+    });
+
+    document.getElementById('downloadPDF').addEventListener('click', () => window.print());
+
+    // Fungsi upload gambar dengan tombol kunci (hanya sekali)
+    function setupUpload(inputId, labelId, imageId, isBackground = false) {
+        const input = document.getElementById(inputId);
+        const label = document.getElementById(labelId);
+        if (!input) return;
+
+        input.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    // Tampilkan gambar
+                    if (isBackground) {
+                        heroSection.style.backgroundImage = `url('${event.target.result}')`;
+                    } else {
+                        const imgElement = document.getElementById(imageId);
+                        if (imgElement) imgElement.src = event.target.result;
+                    }
+
+                    // Kunci tombol: nonaktifkan input dan ubah label
+                    input.disabled = true;
+                    label.classList.add('locked');
+                    label.innerHTML = `<i class="fas fa-lock"></i> Locked ${label.innerText.replace('Upload', '').trim()}`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+
+    // Daftar upload (termasuk logo)
+    setupUpload('uploadLogo', 'label-uploadLogo', 'logoImg');
+    setupUpload('uploadCover', 'label-uploadCover', null, true);
+    setupUpload('uploadKetua', 'label-uploadKetua', 'ketuaImg');
+    setupUpload('uploadAlur', 'label-uploadAlur', 'alurImg');
+    setupUpload('uploadStrukturOrg', 'label-uploadStrukturOrg', 'strukturOrgImg');
+    setupUpload('uploadStrukturLayanan', 'label-uploadStrukturLayanan', 'strukturLayananImg');
+    setupUpload('uploadGedung', 'label-uploadGedung', 'gedungImg');
+    setupUpload('uploadKonseling', 'label-uploadKonseling', 'konselingImg');
+    setupUpload('uploadKamar', 'label-uploadKamar', 'kamarImg');
+    setupUpload('uploadPemeriksaan', 'label-uploadPemeriksaan', 'pemeriksaanImg');
+    setupUpload('uploadDapur', 'label-uploadDapur', 'dapurImg');
+    setupUpload('uploadOlahraga', 'label-uploadOlahraga', 'olahragaImg');
+</script>
+</body>
+</html>
